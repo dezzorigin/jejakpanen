@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>JejakPanen — Kopi Arabika Gayo JP-BM-20261119-004</title>
+<meta name="description" content="Ketertelusuran kopi 100% Arabika Gayo dari Kebun Bener Meriah. Batch JP-BM-20261119-004 — panen 19 Nov 2026, dikemas 21 Nov 2026.">
+<meta name="theme-color" content="#1E5631">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="phone">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="15" fill="#1E5631"/><path d="M16 7c-4 3-6 6-6 9.5A6 6 0 0 0 16 22.5c3.3 0 6-2.5 6-6C22 13 20 10 16 7z" fill="#E8F5E9"/><path d="M16 10c-1.5 2.5-2.5 4.5-2.5 6.5a2.5 2.5 0 0 0 5 0C18.5 14.5 17.5 12.5 16 10z" fill="#1E5631"/></svg>
+      </span>
+      <div>
+        <strong>JejakPanen</strong>
+        <span>Ketertelusuran Kopi</span>
+      </div>
+    </div>
+    <span class="batch-chip">Batch<br><strong id="batchChip">JP-BM-20261119-004</strong></span>
+  </header>
+
+  <div class="offline-banner" id="offlineBanner" role="status" hidden>Kamu sedang offline — halaman ini dibuka dari cache. Data petani tetap tersimpan di perangkat dan bisa dilanjutkan kapan saja.</div>
+
+  <main>
+    <!-- ============ SISI PETANI ============ -->
+    <div class="view active" id="view-farmer">
+      <section class="card form-card">
+        <h2>Buat Batch</h2>
+        <p class="section-sub">Isi data batch dan tahapan panen. Setelah disimpan, aplikasi membuat tautan + Kode QR berisi semua data ini — tanpa backend, data ikut terbawa di tautan.</p>
+        <div class="form-error" id="formError" role="alert" hidden></div>
+        <form id="batchForm" novalidate>
+          <fieldset>
+            <legend>Info Batch</legend>
+            <label>Kode batch <input type="text" id="f-batch" value="JP-BM-20261119-004" required></label>
+            <label>Varietas <input type="text" id="f-variety" value="100% Arabika Gayo" required></label>
+            <label>Asal kebun <input type="text" id="f-origin" value="Bener Meriah, Aceh" required></label>
+            <label>Nama petani <input type="text" id="f-farmer" value="Riski" required></label>
+            <label>Luas kebun <input type="text" id="f-area" value="2,5 hektare"></label>
+            <div class="row2">
+              <label>GPS lintang (LU) <input type="number" id="f-lat" value="4.7161" step="any" required></label>
+              <label>GPS bujur (BT) <input type="number" id="f-lng" value="96.8067" step="any" required></label>
+            </div>
+            <div class="gps-row">
+              <button type="button" class="btn btn-outline-dark btn-small" id="gpsBtn">Geotag lokasi saya</button>
+              <span class="gps-msg" id="gpsMsg" role="status"></span>
+            </div>
+            <div class="row3">
+              <label>Tanggal panen <input type="date" id="f-harvest" value="2026-11-19" required></label>
+              <label>Tanggal kemas <input type="date" id="f-pack" value="2026-11-21"></label>
+              <label>Roast date <input type="date" id="f-roast" value="2026-11-21"></label>
+            </div>
+            <label>Status batch
+              <select id="f-status">
+                <option value="Selesai" selected>Selesai</option>
+                <option value="Menunggu">Menunggu (sedang berjalan)</option>
+                <option value="Gagal">Gagal</option>
+                <option value="Kualitas rendah">Kualitas rendah</option>
+              </select>
+            </label>
+            <label>Catatan status <input type="text" id="f-statusnote" value="Semua tahapan selesai, kualitas memenuhi standar — siap jual." placeholder="Contoh: Jemur gagal karena hujan — perlu olah ulang"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Parameter Kualitas</legend>
+            <div class="row2">
+              <label>Kafein (mg / sajian) <input type="number" id="f-caffeine" value="95" min="0" step="1"></label>
+              <label>Gula (g / sajian) <input type="number" id="f-sugar" value="2" min="0" step="0.5"></label>
+            </div>
+            <div class="row2">
+              <label>Kadar air (%) <input type="number" id="f-moisture" value="11" min="0" max="100" step="0.1"></label>
+              <label>Durasi jemur (hari) <input type="number" id="f-drying" value="3" min="0" step="1"></label>
+            </div>
+            <div class="row2">
+              <label>Tingkat cacat (%) <input type="number" id="f-defect" value="2" min="0" max="100" step="0.1"></label>
+              <label>Ketinggian kebun (mdpl) <input type="number" id="f-altitude" value="1400" min="0" step="10"></label>
+            </div>
+            <div class="row2">
+              <label>Metode olahan
+                <select id="f-process">
+                  <option value="honey" selected>Honey</option>
+                  <option value="washed">Washed</option>
+                  <option value="natural">Natural</option>
+                </select>
+              </label>
+              <label>Level roast
+                <select id="f-roastlevel">
+                  <option value="light">Light</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset id="stageFieldset">
+            <legend>Tahapan Panen</legend>
+            <div class="stage-form" data-stage="0" data-name="Petik">
+              <h3>1. Petik <span class="stage-cam">Kamera Geotag</span></h3>
+              <div class="row2">
+                <label>Tanggal <input type="date" class="s-date" value="2026-11-19"></label>
+                <label>Status
+                  <select class="s-status">
+                    <option selected>Selesai</option>
+                    <option>Berlangsung</option>
+                    <option>Belum mulai</option>
+                    <option>Gagal</option>
+                    <option>Dibatalkan</option>
+                  </select>
+                </label>
+              </div>
+              <label>GPS (lat, lng) <input type="text" class="s-gps" value="4.7161, 96.8067"></label>
+              <label>Catatan <input type="text" class="s-note" value="Buah merah, gotong royong"></label>
+            </div>
+            <div class="stage-form" data-stage="1" data-name="Jemur">
+              <h3>2. Jemur <span class="stage-cam">Kamera Penjemuran</span></h3>
+              <div class="row2">
+                <label>Tanggal <input type="date" class="s-date" value="2026-11-21"></label>
+                <label>Status
+                  <select class="s-status">
+                    <option selected>Selesai</option>
+                    <option>Berlangsung</option>
+                    <option>Belum mulai</option>
+                    <option>Gagal</option>
+                    <option>Dibatalkan</option>
+                  </select>
+                </label>
+              </div>
+              <label>GPS (lat, lng) <input type="text" class="s-gps" value="4.7161, 96.8067"></label>
+              <label>Catatan <input type="text" class="s-note" value="Dijemur 3 hari, 19–21 Nov 2026, sampai kering sesuai standar"></label>
+            </div>
+            <div class="stage-form" data-stage="2" data-name="Kemas">
+              <h3>3. Kemas <span class="stage-cam">Kamera Pengemasan</span></h3>
+              <div class="row2">
+                <label>Tanggal <input type="date" class="s-date" value="2026-11-21"></label>
+                <label>Status
+                  <select class="s-status">
+                    <option selected>Selesai</option>
+                    <option>Berlangsung</option>
+                    <option>Belum mulai</option>
+                    <option>Gagal</option>
+                    <option>Dibatalkan</option>
+                  </select>
+                </label>
+              </div>
+              <label>GPS (lat, lng) <input type="text" class="s-gps" value="4.7161, 96.8067"></label>
+              <label>Catatan <input type="text" class="s-note" value="Dikemas + Kode QR unik"></label>
+            </div>
+            <button type="button" class="btn btn-outline-dark" id="addStageBtn">+ Tambah tahapan</button>
+          </fieldset>
+
+          <button type="submit" class="btn btn-green btn-big">Simpan &amp; Buat QR</button>
+        </form>
+      </section>
+
+      <section class="card preview-card" id="previewCard" hidden>
+        <h2>Pratinjau &amp; Simpan Luring</h2>
+        <p class="section-sub">Periksa lagi data batch sebelum disimpan. Data tersimpan di perangkat ini (luring) dan Kode QR dibuat dari data ini.</p>
+        <dl class="facts" id="previewBody"></dl>
+        <div class="actions">
+          <button type="button" class="btn btn-green" id="saveOfflineBtn">Simpan Luring</button>
+          <button type="button" class="btn btn-outline-dark" id="editBatchBtn">Ubah Data</button>
+        </div>
+      </section>
+
+      <section class="card result-card" id="resultCard" hidden>
+        <h2>Kode QR</h2>
+        <p class="section-sub">Tempel Kode QR ini di kemasan. Pembeli yang memindainya langsung melihat data batch ini di halaman verifikasi.</p>
+        <div class="qr-box" id="qrBox" role="img" aria-label="QR code batch"></div>
+        <label class="link-label">Tautan batch
+          <input type="text" id="batchLink" readonly>
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-green" id="copyLinkBtn">Salin tautan</button>
+          <button type="button" class="btn btn-outline-dark" id="shareLinkBtn">Bagikan</button>
+          <a class="btn btn-outline-dark" id="viewBuyerLink" href="#">Lihat sebagai pembeli</a>
+        </div>
+        <button type="button" class="btn btn-outline-dark back-btn" id="backToFormBtn">&larr; Kembali ke form</button>
+      </section>
+      <section class="card" id="historyCard">
+        <h2>Riwayat Batch</h2>
+        <p class="section-sub" id="historyEmpty">Belum ada batch — batch yang kamu simpan akan muncul di sini.</p>
+        <div class="batch-picker" id="historyList"></div>
+      </section>
+
+      <section class="card farmer" id="profileCard">
+        <h2>Profil Petani</h2>
+        <div class="farmer-body">
+          <span class="avatar" aria-hidden="true" id="profileAvatar">R</span>
+          <div>
+            <strong id="profileName">Riski</strong>
+            <p id="profileBio">Petani kopi skala kecil, kebun keluarga 2,5 hektare di Bener Meriah, Aceh.</p>
+            <p class="fine" id="profileCount">0 batch tersimpan di perangkat ini.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/vendor/qrcode.min.js"></script>
+<script src="/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
