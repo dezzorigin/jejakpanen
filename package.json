@@ -1,0 +1,21 @@
+{
+  "name": "jejakpanen",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace @jejakpanen/api run dev",
+    "dev:buyer": "npm --workspace @jejakpanen/buyer-web run dev",
+    "dev:farmer": "npm --workspace @jejakpanen/farmer-pwa run dev",
+    "build": "npm --workspace @jejakpanen/shared run build && npm --workspace @jejakpanen/buyer-web run build && npm --workspace @jejakpanen/farmer-pwa run build",
+    "typecheck": "npm --workspace @jejakpanen/shared run typecheck && npm --workspace @jejakpanen/api run typecheck && npm --workspace @jejakpanen/buyer-web run typecheck && npm --workspace @jejakpanen/farmer-pwa run typecheck",
+    "test": "npm --workspace @jejakpanen/shared run test && npm --workspace @jejakpanen/api run test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

@@ -1,0 +1,171 @@
+/* JejakPanen Shared Design Tokens — Agri-Glassmorphism
+   Single source of truth imported by BOTH apps/farmer-pwa (Domain 1)
+   and apps/buyer-web (Domain 2). */
+
+:root {
+  /* Surfaces */
+  --jp-bg-light: #f4f6f4;
+  --jp-surface-sheet: #ffffff;
+  --jp-surface-tile: #eff2f0;
+  --jp-border-subtle: rgba(22, 26, 23, 0.08);
+
+  /* Frosted Botanical Glass */
+  --jp-glass-light: rgba(255, 255, 255, 0.22);
+  --jp-glass-light-strong: rgba(255, 255, 255, 0.34);
+  --jp-glass-border-light: rgba(255, 255, 255, 0.34);
+  --jp-glass-dark: rgba(18, 28, 20, 0.46);
+  --jp-glass-border-dark: rgba(255, 255, 255, 0.18);
+
+  /* Brand Greens & Botanical Accents */
+  --jp-brand-emerald: #2e8b47;
+  --jp-brand-emerald-soft: #dff1e4;
+  --jp-brand-forest: #17452b;
+  --jp-brand-moss: #3d6b35;
+  --jp-nav-pill: #0b0e0c;
+
+  /* Ink */
+  --jp-ink-primary: #111613;
+  --jp-ink-secondary: #5e6b62;
+  --jp-ink-on-glass: #ffffff;
+
+  /* Semantic Status */
+  --jp-status-ok: #1b7a43;
+  --jp-status-ok-bg: #e7f6ec;
+  --jp-status-doing: #1d5b9b;
+  --jp-status-doing-bg: #e8f1fb;
+  --jp-status-warn: #b4690e;
+  --jp-status-warn-bg: #fef4e6;
+  --jp-status-fail: #b42318;
+  --jp-status-fail-bg: #feeceb;
+
+  /* Scales & Gradients */
+  --jp-scale-gradient: linear-gradient(
+    90deg,
+    #2e8b47 0%,
+    #a3d95b 42%,
+    #facc15 72%,
+    #ef4444 100%
+  );
+  --jp-hero-overlay: linear-gradient(
+    180deg,
+    rgba(235, 242, 238, 0.42) 0%,
+    rgba(23, 69, 43, 0.24) 45%,
+    rgba(17, 32, 21, 0.56) 100%
+  );
+
+  /* Radii */
+  --jp-radius-sheet: 32px;
+  --jp-radius-card: 24px;
+  --jp-radius-tile: 20px;
+  --jp-radius-pill: 9999px;
+
+  /* Typography */
+  --jp-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --jp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--jp-font-sans);
+  color: var(--jp-ink-primary);
+  background: var(--jp-bg-light);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.jp-mono {
+  font-family: var(--jp-font-mono);
+}
+
+.jp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-glass-light {
+  background: var(--jp-glass-light);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--jp-glass-border-light);
+  box-shadow: 0 12px 32px -12px rgba(10, 22, 14, 0.24);
+}
+
+.jp-glass-dark {
+  background: var(--jp-glass-dark);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--jp-glass-border-dark);
+  box-shadow: 0 16px 36px -14px rgba(8, 16, 10, 0.38);
+}
+
+.jp-sheet {
+  background: var(--jp-surface-sheet);
+  border-top-left-radius: var(--jp-radius-sheet);
+  border-top-right-radius: var(--jp-radius-sheet);
+  box-shadow: 0 -12px 40px -16px rgba(17, 22, 19, 0.16);
+}
+
+.jp-tile {
+  background: var(--jp-surface-tile);
+  border-radius: var(--jp-radius-tile);
+}
+
+/* Smooth gentle page & tab slide transitions */
+@keyframes jpSlideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes jpSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes jpFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.jp-page-right {
+  animation: jpSlideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.jp-page-left {
+  animation: jpSlideInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.jp-page-up {
+  animation: jpFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-page-right,
+  .jp-page-left,
+  .jp-page-up {
+    animation: none;
+  }
+}

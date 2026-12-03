@@ -1,47 +1,50 @@
-# JejakPanen
+# JejakPanen v2
 
-PWA traceability kopi Bener Meriah, Aceh — petani mencatat perjalanan batch kopi dari petik sampai kemas, pembeli memindai QR di kemasan untuk melihat asal dan kualitasnya.
+Aplikasi ketertelusuran kopi Arabika Gayo Bener Meriah, Aceh. Dibangun ulang dari nol dengan arsitektur **100% Cloudflare (Workers + D1 + R2)** dan **2 domain terpisah** agar PWA Petani tidak pernah bentrok dengan tautan QR Pembeli.
 
-Proyek HCI Kelompok 5, Kelas B — Universitas Syiah Kuala.
+## Struktur Monorepo
 
-> **Status: DEMO.** Aplikasi ini masih prototipe tugas kuliah dan memiliki cacat nyata (data di URL, tanpa backend, tanpa foto bukti, sebagian tombol Figma tidak bekerja). Baca [`prd.md`](prd.md) untuk arah lengkap menuju production.
-
-## Struktur
-
-```
+```text
+packages/
+  shared/        # State machine status batch, Zod schemas, & shared Agri-Glassmorphism tokens.css
 apps/
-  buyer/    # Halaman verifikasi pembeli (standalone, dibuka lewat QR)
-  farmer/   # Aplikasi petani (buat batch, catat tahapan, hasilkan QR)
-prd.md      # Product Requirements Document — arah ke production
+  api/           # Cloudflare Workers (Hono) + D1 (SQL) + R2 (Storage Foto)
+  farmer-pwa/    # Domain 1: PWA Petani (installable, offline-first, Liquid Glass 3-tab nav, Side Drawer)
+  buyer-web/     # Domain 2: Web Verifikasi Pembeli (/b/:kode, read-only, tanpa login, tanpa install)
 ```
 
-## Live demo
+## Menjalankan Lokal
 
-- Buyer: https://jejakpanen-verifikasi.pages.dev/
-- Farmer: https://jejakpanen-buyer.pages.dev/petani
-
-## Menjalankan lokal
-
-Kedua aplikasi adalah situs statis (HTML + CSS + JS, tanpa build step). Jalankan server statis apa pun dari folder aplikasinya, contoh:
+Pastikan Node 20+ terpasang, lalu jalankan di 3 terminal terpisah:
 
 ```bash
-cd apps/buyer && python3 -m http.server 8000
-cd apps/farmer && python3 -m http.server 8001
+npm install
+
+# 1. Terapkan migrasi Cloudflare D1 lokal & jalankan API Worker (port 8787)
+npm --workspace @jejakpanen/api run db:migrate:local
+npm run dev:api
+
+# 2. Jalankan PWA Petani — Domain 1 (port 5173)
+npm run dev:farmer
+
+# 3. Jalankan Web Verifikasi Pembeli — Domain 2 (port 5174)
+npm run dev:buyer
 ```
 
-## Batch demo
+## Akun & Batch Demo Bawaan
 
-| Kode | Status |
-|---|---|
-| `JP-BM-20261119-004` | Bagus |
-| `JP-BM-20261115-002` | Gagal — ditolak |
-| `JP-BM-20261122-006` | Pending (jemur berjalan) |
-| `JP-BM-20261110-001` | Kualitas rendah |
-| `JP-BM-20261124-007` | Baru dimulai |
+API otomatis melakukan seed 1 akun petani demo dan 5 skenario batch konsisten di Cloudflare D1:
 
-Buka buyer dengan `?demo=<KODE>` untuk melihat tiap skenario, contoh: `https://jejakpanen-verifikasi.pages.dev/?demo=JP-BM-20261115-002`.
+- **Akun Demo Petani:** No HP `081234567890`, Kata Sandi `kopi` (atau tekan tombol **Masuk Cepat Akun Demo**). Siapa pun juga bisa mendaftar akun baru langsung tanpa OTP.
+- **5 Skenario Batch (`/b/<KODE>` di Domain Pembeli):**
+  - `JP-BM-20261119-004` — Selesai (Siap Jual)
+  - `JP-BM-20261115-002` — Gagal (Ditolak, kadar air 18%)
+  - `JP-BM-20261122-006` — Berjalan (Olah & Jemur)
+  - `JP-BM-20261110-001` — Kualitas Rendah (kadar air 14%, cacat 8%)
+  - `JP-BM-20261124-007` — Berjalan (Baru dimulai tahap Petik)
 
-## Catatan penting
+## Deploy ke Cloudflare (Produksi)
 
-- Data batch demo saat ini **disimpan di URL** (`?batch=base64 JSON`) — ini sengaja untuk demo dan **tidak aman untuk production**. QR di production hanya boleh berisi kode batch; data diambil dari server. Lihat `prd.md` bagian 2.1 (P1) dan bagian 5 (skema Neon).
-- Label "Terverifikasi" di halaman buyer adalah klaim demo, bukan verifikasi nyata.
+1. Buat D1 database (`npx wrangler d1 create jejakpanen-db`) dan R2 bucket (`npx wrangler r2 bucket create jejakpanen-photos`), lalu isi `database_id` di `apps/api/wrangler.jsonc`.
+2. Jalankan `npm --workspace @jejakpanen/api run db:migrate:remote` dan `npm --workspace @jejakpanen/api run deploy`.
+3. Set `VITE_API_URL` & `VITE_BUYER_URL` saat build `apps/farmer-pwa` dan `VITE_API_URL` saat build `apps/buyer-web`, lalu deploy keduanya ke 2 domain terpisah via `wrangler deploy`.
