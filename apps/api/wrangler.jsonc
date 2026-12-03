@@ -5,13 +5,13 @@
   "compatibility_date": "2025-03-20",
   "vars": {
     "SESSION_SECRET": "dev-jejakpanen-secret-change-in-prod",
-    "ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:5174,https://jejakpanen-petani.pages.dev,https://jejakpanen-verifikasi.pages.dev"
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://localhost:5174,https://jejakpanen-petani.nblauliadka.workers.dev,https://jejakpanen-verifikasi.nblauliadka.workers.dev,https://jejakpanen-petani.pages.dev,https://jejakpanen-verifikasi.pages.dev"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "jejakpanen-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "66c4a23c-f2af-49ad-8ff1-b4657eaf8f59",
       "migrations_dir": "migrations"
     }
   ],
